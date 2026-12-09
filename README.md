@@ -1,193 +1,259 @@
-# 🧠 TRIOPD – Multimodal Parkinson’s Disease Detection
+# TRIOPD – Multimodal Parkinson’s Disease Detection
 
 ### Voice • Handwriting • Gait Analysis
 
-TRIOPD is a multimodal machine learning framework designed to explore Parkinson’s Disease (PD) screening using three non-invasive digital biomarkers: **handwriting patterns, voice recordings, and gait characteristics**.
+TRIOPD is an academic machine learning project that explores Parkinson’s Disease (PD) screening through three non-invasive digital biomarkers: handwriting, voice and gait.
 
-The project combines individual machine learning pipelines to analyse different movement and speech patterns associated with Parkinson’s Disease. It explores weighted soft voting (late fusion) to integrate predictions from the three modalities into a common framework.
+The project aims to develop independent machine learning pipelines for analysing patterns associated with Parkinson’s Disease and investigate how predictions from different modalities can be combined within a multimodal framework.
+
+**Note:** TRIOPD is an academic research project, not a clinically validated diagnostic system.
 
 ---
 
-## 🚀 Project Overview
+## 1. Project Overview
 
-Parkinson’s Disease is a progressive neurological disorder that affects motor functions, speech, coordination, and movement.
+Parkinson’s Disease is a progressive neurological disorder that can affect movement, speech, coordination and motor control.
 
-TRIOPD explores how machine learning can analyse measurable characteristics from handwriting, voice, and walking patterns to support research into Parkinson’s Disease screening.
+TRIOPD explores machine learning techniques to analyse measurable characteristics from:
 
-Instead of relying on a single modality, the framework investigates three independent analysis modules:
+- **Handwriting:** Spiral and meander drawing patterns.
+- **Voice:** Acoustic and spectral characteristics of speech.
+- **Gait:** Walking patterns and stride-related measurements.
 
-- ✍️ **Handwriting Analysis:** Examines spiral and meander drawing patterns to identify motor-related variations.
-- 🎙️ **Voice Analysis:** Extracts acoustic and spectral features from speech recordings.
-- 🚶 **Gait Analysis:** Analyses stride-time patterns and walking characteristics to identify movement variations.
+Each modality has its own preprocessing, feature extraction and classification workflow. The project also explores multimodal prediction fusion.
 
-The predictions from individual models are explored through a weighted soft-voting approach.
+## 2. Key Features
 
-## ✨ Key Features
-
-- Multimodal Parkinson’s Disease screening framework.
-- Handwriting-based motor pattern analysis.
-- Voice-based acoustic and spectral analysis.
+- Multimodal Parkinson’s Disease screening research.
+- Handwriting-based pattern analysis.
+- Voice-based acoustic feature analysis.
 - Gait-based statistical and temporal feature analysis.
-- Machine learning classification using tree-based models.
-- Weighted soft-voting-based prediction fusion.
-- Participant-level model validation to reduce data leakage.
-- Model performance evaluation using accuracy, F1-score, sensitivity, specificity, confusion matrices, and ROC-AUC.
-- Web-based interface for analysing different modalities and generating reports.
+- Machine learning classification.
+- Exploration of late-fusion approaches.
+- Model evaluation using accuracy, precision, recall, F1-score and ROC-AUC.
+- Web application structure with separate frontend and backend components.
 
-## 🏗️ System Architecture
-
-The TRIOPD framework follows a modular architecture.
+## 3. System Architecture
 
 ```text
-                 INPUT DATA
-                      |
-          +-----------+-----------+
-          |           |           |
-      Handwriting    Voice       Gait
-          |           |           |
-      Preprocessing  Preprocessing Preprocessing
-          |           |           |
-      Feature        Feature      Feature
-      Extraction     Extraction   Extraction
-          |           |           |
-      ML Model       ML Model     ML Model
-          |           |           |
-      Prediction     Prediction   Prediction
-          |           |           |
-          +-----------+-----------+
-                      |
-              WEIGHTED SOFT
-                  VOTING
-                      |
-              FINAL PREDICTION
-                      |
-             RESULTS & REPORT
+             INPUT DATA
+                  |
+       +----------+----------+
+       |          |          |
+   Handwriting   Voice      Gait
+       |          |          |
+  Preprocessing Preprocessing Preprocessing
+       |          |          |
+  Feature       Feature     Feature
+  Extraction    Extraction  Extraction
+       |          |          |
+  ML Model      ML Model    ML Model
+       |          |          |
+  Prediction    Prediction  Prediction
+       |          |          |
+       +----------+----------+
+                  |
+          Prediction Fusion
+                  |
+           Final Assessment
+                  |
+           Results & Reports
 ```
 
-## 🔬 Methodology
+The three modalities are developed as independent analysis pipelines. Their integration and fusion require compatible participant data, calibrated predictions and further validation.
 
-### 1. Handwriting Analysis
+## 4. Methodology
 
-The handwriting module uses the Spiral HandPD dataset.
+### 4.1 Handwriting Analysis
 
-It analyses spiral and meander drawings to extract numerical features representing drawing patterns and motor characteristics.
+- Uses spiral and meander drawing patterns.
+- Explores numerical features extracted from handwriting samples.
+- Uses machine learning classification to investigate motor-related variations.
 
-**Objective:** Identify handwriting-related variations associated with Parkinson’s Disease.
+### 4.2 Voice Analysis
 
-### 2. Voice Analysis
+- Analyses speech recordings.
+- Explores acoustic and spectral features, including:
+  - Mel-Frequency Cepstral Coefficients (MFCC)
+  - Chroma
+  - Spectral Contrast
+  - Zero-Crossing Rate
+  - RMS Energy
+  - Spectral Centroid
+  - Spectral Bandwidth
 
-The voice module uses a Parkinson’s Disease speech dataset.
+### 4.3 Gait Analysis
 
-Acoustic and spectral features are extracted from voice recordings.
+- Uses the PhysioNet Gait in Parkinson’s Disease dataset in the project's research workflow.
+- Focuses on ground reaction force (GRF) and vertical ground reaction force (VGRF) measurements and gait-related characteristics.
+- Investigates temporal, statistical and variability-based gait features.
+- The gait classification task focuses on distinguishing Parkinson’s Disease samples from control samples.
 
-**Features include:**
-- Mel-Frequency Cepstral Coefficients (MFCC)
-- Chroma
-- Spectral Contrast
-- Zero-Crossing Rate
-- RMS Energy
-- Spectral Centroid
-- Spectral Bandwidth
+**Important:** The research dataset workflow and the existing web application's gait implementation are not yet fully integrated. The web application's current gait code should not be interpreted as a completed implementation of the full PhysioNet pipeline.
 
-**Objective:** Identify speech and vocal characteristics that may help distinguish Parkinson’s Disease samples from healthy controls.
+### 4.4 Multimodal Fusion
 
-### 3. Gait Analysis
+The project explores combining predictions from handwriting, voice and gait models.
 
-The gait module uses the PhysioNet Gait in Parkinson’s Disease dataset.
+Late fusion approaches, including weighted prediction fusion and fuzzy logic, are part of the project development.
 
-It extracts statistical, temporal, frequency-domain, and variability-based features from stride-time series.
+The current fusion implementation requires further integration and validation before its output can be treated as a reliable multimodal assessment.
 
-The experimental implementation uses 95 engineered gait features.
+## 5. Technologies Used
 
-**Objective:** Identify walking-pattern variations associated with Parkinson’s Disease.
+| Category           | Technologies              |
+| ------------------ | ------------------------- |
+| Programming        | Python, JavaScript        |
+| Frontend           | React                     |
+| Backend            | FastAPI                   |
+| Machine Learning   | Scikit-learn              |
+| Data Processing    | NumPy, Pandas, SciPy      |
+| Model Utilities    | Joblib                    |
+| Computer Vision    | OpenCV, MediaPipe         |
+| Audio Processing   | Librosa                   |
+| Data Visualization | Matplotlib, Seaborn       |
+| Development        | Jupyter Notebook, VS Code |
 
-### 4. Multimodal Fusion
+The exact dependencies are listed in the backend `requirements.txt` and frontend `package.json` files.
 
-The framework explores late fusion using weighted soft voting.
+## 6. Experimental Results
 
-The prediction probabilities generated by the individual modality classifiers are combined to produce a final prediction.
+The following results were reported in the project's academic documentation.
 
-The fusion experiment also highlights challenges involving participant alignment, probability calibration, and dataset compatibility.
+| Modality          | Reported Accuracy | Other Reported Metrics                 |
+| ----------------- | ----------------: | -------------------------------------- |
+| Handwriting       |               82% | F1-score: 0.80                         |
+| Voice             |            99.12% | Sensitivity: 100%, Specificity: 98.26% |
+| Gait              |            78.26% | Sensitivity: 92.31%, Specificity: 60%  |
+| Multimodal Fusion |   Not established | AUC: 0.477                             |
 
-## 🛠️ Technologies & Tools
+**Interpretation:**
 
-The project report identifies the following programming languages and technologies:
+- Handwriting and voice experiments demonstrated classification potential.
+- The reported gait model achieved higher sensitivity than specificity.
+- The fusion AUC indicates that the current fusion experiment needs improvement.
 
-| Category | Technologies |
-|---|---|
-| Programming Languages | Python, JavaScript |
-| Machine Learning | Scikit-learn-based classification approach |
-| Frontend | React |
-| Backend / Web Frameworks | Flask, Node.js, Express.js |
-| Data Processing | Feature extraction and preprocessing |
-| Model Evaluation | Accuracy, F1-score, ROC-AUC, Confusion Matrix |
+These are experimental, dataset-specific results from the project documentation. They are not guaranteed application performance or evidence of clinical diagnostic accuracy.
 
-*Note: Confirm the exact technologies used in the final implementation before treating this list as the complete software dependency list.*
+## 7. Datasets
 
-## 📊 Experimental Results
+The project research uses the following datasets:
 
-The following results are reported in the project thesis.
+1. **Spiral HandPD Dataset:** Handwriting and drawing patterns.
+2. **Parkinson’s Disease Speech Dataset:** Voice and speech characteristics.
+3. **PhysioNet Gait in Parkinson’s Disease Dataset:** Ground reaction force and gait measurements.
 
-| Modality | Accuracy | Other Metrics |
-|---|---:|---|
-| Handwriting | 82% | F1-score: 0.80 |
-| Voice | 99.12%* | Sensitivity: 100%, Specificity: 98.26% |
-| Gait | 78.26% | Sensitivity: 92.31%, Specificity: 60% |
-| Multimodal Fusion | Not established | AUC: 0.477 |
+The modalities are processed independently. The datasets do not necessarily contain participant-aligned samples across all three modalities.
 
-*The voice accuracy represents a particular reported evaluation, not a confirmed overall performance across all evaluation settings.*
+Dataset access and usage must follow the respective dataset providers' terms.
 
-### Important Observations
+## 8. Repository Structure
 
-- Handwriting features demonstrate potential for identifying motor-related variations.
-- Voice features achieved high reported classification performance in one evaluation.
-- The gait model demonstrated high sensitivity but comparatively lower specificity.
-- The multimodal fusion experiment achieved an AUC of 0.477, indicating that the current fusion approach requires further improvement.
+```text
+TRIOPD/
+│
+├── README.md
+├── .gitignore
+├── backend/
+│   ├── app/
+│   ├── ml/
+│   ├── data/
+│   ├── requirements.txt
+│   └── ...
+│
+├── frontend/
+│   ├── src/
+│   ├── package.json
+│   └── ...
+│
+├── tests/
+├── text/
+└── start_servers.bat
+```
 
-**These results are experimental and dataset-specific. They should not be interpreted as established clinical diagnostic performance.**
+The repository is organised into frontend, backend, machine learning and testing components.
 
-## 📂 Datasets Used
+## 9. Installation and Setup
 
-The project explores three publicly available datasets:
+### Prerequisites
 
-1. **Spiral HandPD Dataset** – Handwriting and drawing patterns.
-2. **Parkinson’s Disease Speech Dataset** – Acoustic and spectral voice characteristics.
-3. **PhysioNet Gait in Parkinson’s Disease Dataset** – Gait and stride-time measurements.
+- Python 3.10 or a compatible version for the installed dependencies.
+- Node.js and npm.
+- Git.
 
-The datasets are processed independently for their respective classification tasks.
+### Step 1: Clone the repository
 
-## 🔮 Future Scope
+```bash
+git clone https://github.com/Dipal45/TRIOPD.git
+cd TRIOPD
+```
 
-The project identifies several opportunities for future development:
+### Step 2: Set up the backend
 
-- Expanding datasets with more diverse participants.
-- Improving model performance and reducing overfitting.
-- Strengthening participant-level validation.
-- Improving multimodal data synchronization and fusion.
-- Introducing pose-estimation-based gait analysis.
-- Supporting longitudinal monitoring of digital biomarkers.
-- Conducting clinical validation with healthcare professionals.
-- Improving privacy, authentication, and secure data storage.
+```bash
+cd backend
+python -m venv .venv
+```
 
-## ⚠️ Limitations
+Activate the environment:
 
-- The three modalities currently rely on separate datasets.
-- The datasets do not contain fully participant-aligned observations across all modalities.
-- The current fusion experiment does not demonstrate improved predictive discrimination.
-- Further validation using larger and participant-aligned datasets is necessary.
-- The current gait module performs binary classification rather than independent clinical severity estimation.
+**Windows:**
 
-## 🎯 Project Objective
+```bash
+.venv\Scripts\activate
+```
 
-The primary objective of TRIOPD is to explore the integration of multiple non-invasive digital biomarkers into a common machine learning framework for Parkinson’s Disease screening research.
+Install dependencies:
 
-The project demonstrates the potential of combining handwriting, speech, and gait analysis while identifying practical challenges in multimodal machine learning.
+```bash
+pip install -r requirements.txt
+```
 
-## 👩‍💻 Project Team
+Start the backend:
 
-**Project Title:** Multi-Modal Parkinson’s Disease Detection Using Voice, Handwriting and Gait Analysis: The TRIOPD Framework
+```bash
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+### Step 3: Set up the frontend
+
+Open a separate terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend and backend configuration may require additional environment variables or adjustments depending on the local setup.
+
+## 10. Current Limitations
+
+- The three modalities use independently collected datasets.
+- Participant-level alignment across modalities is limited.
+- The current fusion experiment has not established improved predictive performance.
+- Some application endpoints still contain placeholder or simulated responses.
+- The existing web gait implementation requires integration with the complete PhysioNet GRF/VGRF workflow.
+- Further subject-independent validation and overfitting analysis are required.
+- The system has not undergone clinical validation.
+
+## 11. Future Scope
+
+- Integrate the complete PhysioNet-based gait classification pipeline.
+- Improve model generalisation and reduce overfitting.
+- Improve participant-level validation.
+- Strengthen multimodal fusion and probability calibration.
+- Expand datasets and improve participant alignment.
+- Improve application testing and reporting.
+- Explore longitudinal monitoring of digital biomarkers.
+- Conduct clinical validation in collaboration with healthcare professionals.
+
+## 12. Project Team
+
+**Project Title:** Multimodal Parkinson’s Disease Detection Using Voice, Handwriting and Gait Analysis – TRIOPD Framework
 
 **Developed by:**
+
 - Anjali Yadav
 - Fatima Zaki
 - Dipal Patil
@@ -196,21 +262,11 @@ The project demonstrates the potential of combining handwriting, speech, and gai
 **Project Guide:** Dr. Achamma Thomas
 
 **Department:** Artificial Intelligence
-
-**Institute:** G H Raisoni College of Engineering, Nagpur
-
+**Institute:** G. H. Raisoni College of Engineering, Nagpur
 **Academic Year:** 2026
 
-## 📄 Research & Documentation
+## 13. Disclaimer
 
-The project includes a detailed academic report and a systematic review paper covering multimodal Parkinson’s Disease detection, digital biomarkers, machine learning approaches, evaluation methods, and fusion strategies.
+TRIOPD is an academic research project developed to explore machine learning approaches for Parkinson’s Disease screening.
 
-## ⚕️ Disclaimer
-
-TRIOPD is an academic research project developed for exploring machine learning-based Parkinson’s Disease screening.
-
-It is not a clinically validated diagnostic system and must not be used as a replacement for professional medical examination, diagnosis, or treatment.
-
----
-
-⭐ **If you find this project interesting, consider giving this repository a star!**
+It is not a clinically validated diagnostic tool and must not be used as a replacement for professional medical examination, diagnosis or treatment.
